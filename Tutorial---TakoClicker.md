@@ -25,6 +25,7 @@ update関数に以下のコードを追加
 ESCAPEを押したらゲームが終了。
 
 ## 画像を追加
+![](/docs/001/tako.png)
 images/tako.png を assets/imagesフォルダにコピー
 
 PlayState.hxのcreate()関数に追加
