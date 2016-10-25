@@ -1,0 +1,138 @@
+# Tutorial1
+
+## プロジェクト作成
+ flixel tpl -n "Tutorial001"
+
+## Main.hxを開く
+MenuStateをPlayStateに変更する
+
+addChild(new FlxGame(0, 0, PlayState, 1, 60, 60, true));
+
+## PlayState.hxを開く
+update関数に以下のコードを追加
+
+```hx
+  override public function update(elapsed:Float):Void {
+    super.update(elapsed);
+
+    if(FlxG.keys.justPressed.ESCAPE) {
+      // ESCAPEキーで終了
+      System.exit(0);
+    }
+  }
+```
+
+ESCAPEを押したらゲームが終了。
+
+## 画像を追加
+images/tako.png を assets/imagesフォルダにコピー
+
+PlayState.hxのcreate()関数に追加
+
+```hx
+  override public function create():Void {
+    super.create();
+
+    // "assets/images/tako.png"を読み込んで表示
+    var tako = new FlxSprite(0, 0, "assets/images/tako.png");
+    this.add(tako);
+  }
+```
+
+画像が表示される
+
+```hx
+    // AssetPathsを使って画像を読み込み
+    var tako = new FlxSprite(0, 0, AssetPaths.tako__png);
+```
+
+コンパイル時にファイル存在チェックできる
+ただし動的なパス作成ができない
+
+## たこ焼きをランダムな方向に動かす
+
+```hx
+var tako = FlxSprite(0, 0, AssetPaths.tako__png);
+var angle = FlxG.random.float(0, 360);
+var pt = FlxVelocity.velocityFromAngle(angle, 100);
+tako.velocity.set(pt.x, pt.y);
+pt.put();
+```
+
+## 画面外に出たら反対側からワープして出現させる
+
+```hx
+var _tako:FlxSprite;
+
+override public function create():Void {
+  super.create(9;
+  
+  _tako = new FlxSprite(0, 0, AssetPaths.tako__png);
+  var angle = FlxG.random.float(0, 360);
+  var pt = FlxVector.velocityFromAngle(angle, 100);
+  _tako.velocity.set(pt.x, pt.y);
+  pt.put();
+  
+  this.add(_tako);
+}
+
+override public function update():Void {
+  super.update(elapsed);
+  
+  FlxSpriteUtil.screenWrap(_tako);
+}
+```
+
+## Takoクラスの作成
+### Tako.hxを作成
+
+```hx
+package ;
+import flixel.util.FlxSpriteUtil;
+import flixel.FlxG;
+import flixel.math.FlxVelocity;
+import flixel.FlxSprite;
+
+class Tako extends FlxSprite {
+  public function new(X:Float, Y:Float) {
+    super(X, Y);
+
+    loadGraphic(AssetPaths.tako__png);
+    var angle = FlxG.random.float(0, 360);
+    var pt = FlxVelocity.velocityFromAngle(angle, 100);
+    velocity.set(pt.x, pt.y);
+    pt.put();
+  }
+
+  override public function update(elapsed:Float):Void {
+    super.update(elapsed);
+
+    FlxSpriteUtil.screenWrap(this);
+  }
+}
+```
+
+### PlayState.hxを修正
+
+```hx
+class PlayState extends FlxState {
+
+  var _tako:FlxSprite;
+
+  override public function create():Void {
+    super.create();
+
+    _tako = new Tako(0, 0);
+    this.add(_tako);
+  }
+
+  override public function update(elapsed:Float):Void {
+    super.update(elapsed);
+
+    if(FlxG.keys.justPressed.ESCAPE) {
+      // ESCAPEキーで終了
+      System.exit(0);
+    }
+  }
+}
+```
