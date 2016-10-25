@@ -1,3 +1,3 @@
 Welcome to the HaxeFlixelTutorial wiki!
 
-[[Tutorial #1]]
+[[Tutorial - TakoClicker]]
