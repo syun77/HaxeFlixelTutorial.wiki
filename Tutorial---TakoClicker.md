@@ -1,12 +1,21 @@
 # Tutorial1
 
-## プロジェクト作成
- flixel tpl -n "Tutorial001"
+## Create a new project
+Open a command prompt / Terminal and run this command.
 
-## Main.hxを開く
-MenuStateをPlayStateに変更する
+```
+flixel tpl -n "Tutorial001"
+```
 
+You can enter any name you want inside the quotation marks.
+
+
+## Main.hx
+We'll start to edit our empty project. Open the Main.hx file and change some of arguments.
+
+```hx
 addChild(new FlxGame(0, 0, PlayState, 1, 60, 60, true));
+```
 
 ## PlayState.hxを開く
 update関数に以下のコードを追加
