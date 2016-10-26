@@ -20,9 +20,10 @@ We'll start to edit our empty project. Open the Main.hx file and change some of 
 addChild(new FlxGame(0, 0, PlayState));
 ```
 
-If you want to skill the flixel splash screen, modify the following code:
+If you want to skip the flixel splash screen, modify the following code:
 
 ```hx
+// skip the splash screen.
 addChild(new FlxGame(0, 0, PlayState, 1, 60, 60, true));
 ```
 
