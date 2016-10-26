@@ -13,6 +13,15 @@ You can enter any name you want inside the quotation marks.
 ## Main.hx
 We'll start to edit our empty project. Open the Main.hx file and change some of arguments.
 
+* No change first and second arguments. (If equal to 0, the window size specified in the 'Project.xml' is used)
+* Set the initial state to PlayState:
+
+```hx
+addChild(new FlxGame(0, 0, PlayState));
+```
+
+If you want to skill the flixel splash screen, modify the following code:
+
 ```hx
 addChild(new FlxGame(0, 0, PlayState, 1, 60, 60, true));
 ```
