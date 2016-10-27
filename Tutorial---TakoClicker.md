@@ -34,38 +34,43 @@ If you want to skip the flixel splash screen, modify the following code:
 addChild(new FlxGame(0, 0, PlayState, 1, 60, 60, true));
 ```
 
-
-## PlayState.hxを開く
-update関数に以下のコードを追加
+## Exit the Game
+Now, we will open the `PlayState.hx`. Let's move to `update()` function.
 
 ```hx
+import flash.system.System;
+// ...
+
   override public function update(elapsed:Float):Void {
     super.update(elapsed);
 
     if(FlxG.keys.justPressed.ESCAPE) {
-      // ESCAPEキーで終了
+      // Escape to exit the game.
       System.exit(0);
     }
   }
 ```
 
-ESCAPEを押したらゲームが終了。
+Run the game, then press `ESCAPE' to quit the game.
+We can quickly test and play our game.
 
-## 画像を追加
+## Display the FlxSprite
 ![](https://raw.githubusercontent.com/syun77/HaxeFlixelTutorial/master/docs/001/tako.png)
-images/tako.png を assets/imagesフォルダにコピー
+Download this image file as 'tako.png', then copy `assets/images` folder in your project.
 
-PlayState.hxのcreate()関数に追加
+We will open `PlayState.hx`, add the code in create() function.
 
 ```hx
   override public function create():Void {
     super.create();
 
-    // "assets/images/tako.png"を読み込んで表示
+    // load "assets/images/tako.png"
     var tako = new FlxSprite(0, 0, "assets/images/tako.png");
     this.add(tako);
   }
 ```
+
+Run the game, and you see the 'tako.png'.
 
 画像が表示される
 
