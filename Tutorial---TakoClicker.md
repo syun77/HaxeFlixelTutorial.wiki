@@ -51,7 +51,7 @@ import flash.system.System;
   }
 ```
 
-Run the game, then press `ESCAPE' to quit the game.
+Run the game, then press **ESCAPE** to quit the game.
 We can quickly test and play our game.
 
 ## Display the FlxSprite
