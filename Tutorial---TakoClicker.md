@@ -95,39 +95,63 @@ Next, let's move the tako. In `PlayState.hx`, go to `create()` function.
     var angle = FlxG.random.float(0, 360);
     var pt = FlxVelocity.velocityFromAngle(angle, 100);
     tako.velocity.set(pt.x, pt.y);
-    pt.put(); // recycled
+    pt.put(); // recycling pool
     this.add(tako);
   }
 ```
 
 * `FlxG.random.float(Min, Max)`: return value between Min and Max. In this case, 0 to 360.
 * `FlxVelocity.velocityFromAngle(Angle, Speed)`: return FlxPoint from given Angle and Speed
+* `FlxPoint.put()`: recycling pool
 
-Run the game, then move the Tako.
+Run the game, then the Tako move on screen.
 
-## 画面外に出たら反対側からワープして出現させる
+## Bounce the Tako on screen area
+
+You konw, the Tako leave the screen area. To fix this problem, we will bounce the Tako on screen area. Add the code in `PlayState.hx`:
+
 
 ```hx
-var _tako:FlxSprite;
+class PlayState extends FlxState {
+  var _tako:FlxSprite; // <- add.
 
-override public function create():Void {
-  super.create(9;
-  
-  _tako = new FlxSprite(0, 0, AssetPaths.tako__png);
-  var angle = FlxG.random.float(0, 360);
-  var pt = FlxVector.velocityFromAngle(angle, 100);
-  _tako.velocity.set(pt.x, pt.y);
-  pt.put();
-  
-  this.add(_tako);
-}
+  override public function create():Void {
+    super.create(9;
+    _tako = new FlxSprite(0, 0, AssetPaths.tako__png); // <- modify.
+    var angle = FlxG.random.float(0, 360);
+    var pt = FlxVector.velocityFromAngle(angle, 100);
+    _tako.velocity.set(pt.x, pt.y); // <- modify.
+    pt.put();
+    this.add(_tako); // <- modify
+  }
 
-override public function update():Void {
-  super.update(elapsed);
+  override public function update():Void {
+    super.update(elapsed);
   
-  FlxSpriteUtil.screenWrap(_tako);
-}
+    // add the following code.
+    if(_tako.x < 0) {
+      _tako.x = 0;
+      _tako.velocity.x *= -1;
+    }
+    if(_tako.x > FlxG.width - _tako.width) {
+      _tako.x = FlxG.width - _tako.width;
+      _tako.velocity.x *= -1;
+    }
+    if(_tako.y < 0) {
+      _tako.y = 0;
+      _tako.velocity.y *= -1;
+    }
+    if(_tako.y > FlxG.height - _tako.height) {
+      _tako.y = FlxG.height - _tako.height;
+      _tako.velocity.y *= -1;
+    }
+    
+    // ...
+  }
 ```
+
+Try and run the game, The Tako will be bounced back on the corner of screen area.
+
 
 ## Takoクラスの作成
 ### Tako.hxを作成
