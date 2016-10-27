@@ -4,7 +4,7 @@
 Open a command prompt / Terminal and run this command.
 
 ```
-flixel tpl -n "Tutorial001"
+flixel tpl -n "TakoClicker"
 ```
 
 You can enter any name you want inside the quotation marks.
