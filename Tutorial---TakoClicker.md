@@ -71,8 +71,9 @@ We will open `PlayState.hx`, add the code in create() function.
 ```
 
 Run the game, and you see the 'tako.png'.
+![](https://raw.githubusercontent.com/syun77/HaxeFlixelTutorial/master/docs/001/001.png)
 
-画像が表示される
+We can load the image with using `AssetPaths`, you can replace the follow code if you use `AssetPaths`
 
 ```hx
     // AssetPathsを使って画像を読み込み
