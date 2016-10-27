@@ -81,18 +81,29 @@ We can load the image with using `AssetPaths`, you can replace the follow code i
     var tako = new FlxSprite(0, 0, AssetPaths.tako__png);
 ```
 
-コンパイル時にファイル存在チェックできる
-ただし動的なパス作成ができない
+The above code can check whether the image file exists, when you compile your project. But, in this case, you can't make the dynamical path.
 
-## たこ焼きをランダムな方向に動かす
+## Move the Tako
+Next, let's move the tako. In `PlayState.hx`, go to `create()` function.
 
 ```hx
-var tako = FlxSprite(0, 0, AssetPaths.tako__png);
-var angle = FlxG.random.float(0, 360);
-var pt = FlxVelocity.velocityFromAngle(angle, 100);
-tako.velocity.set(pt.x, pt.y);
-pt.put();
+  override public function create():Void {
+    super.create();
+
+    // load "assets/images/tako.png"
+    var tako = FlxSprite(0, 0, AssetPaths.tako__png);
+    var angle = FlxG.random.float(0, 360);
+    var pt = FlxVelocity.velocityFromAngle(angle, 100);
+    tako.velocity.set(pt.x, pt.y);
+    pt.put(); // recycled
+    this.add(tako);
+  }
 ```
+
+* `FlxG.random.float(Min, Max)`: return value between Min and Max. In this case, 0 to 360.
+* `FlxVelocity.velocityFromAngle(Angle, Speed)`: return FlxPoint from given Angle and Speed
+
+Run the game, then move the Tako.
 
 ## 画面外に出たら反対側からワープして出現させる
 
