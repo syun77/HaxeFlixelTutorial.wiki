@@ -51,12 +51,12 @@ import flash.system.System;
   }
 ```
 
-Run the game, then press **ESCAPE** to quit the game.
+Run the game, then press **ESCAPE** key to quit the game.
 We can quickly test and play our game.
 
 ## Display the FlxSprite
 ![](https://raw.githubusercontent.com/syun77/HaxeFlixelTutorial/master/docs/001/tako.png)
-Download this image file as 'tako.png', then copy `assets/images` folder in your project.
+Download this image file as **tako.png**, then copy `assets/images` folder in your project.
 
 We will open `PlayState.hx`, add the code in create() function.
 
@@ -70,7 +70,7 @@ We will open `PlayState.hx`, add the code in create() function.
   }
 ```
 
-Run the game, and you see the 'tako.png'.
+Run the game, and you see the **tako.png** as sprite.
 
 ![](https://raw.githubusercontent.com/syun77/HaxeFlixelTutorial/master/docs/001/001.png)
 
