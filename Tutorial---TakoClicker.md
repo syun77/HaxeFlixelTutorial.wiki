@@ -1,4 +1,4 @@
-# Tutorial1
+# Part.1 - Tako Clicker
 
 ## Create a new project
 Open a command prompt / Terminal and run this command.
@@ -74,7 +74,7 @@ Run the game, and you see the 'tako.png'.
 
 ![](https://raw.githubusercontent.com/syun77/HaxeFlixelTutorial/master/docs/001/001.png)
 
-We can load the image with using `AssetPaths` class, you can replace the follow code if you use `AssetPaths`
+We can load the image with using `AssetPaths` class, you can replace the follow code if you use `AssetPaths` class.
 
 ```hx
     // use AssetPaths class
