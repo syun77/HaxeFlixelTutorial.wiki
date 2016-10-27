@@ -74,10 +74,10 @@ Run the game, and you see the 'tako.png'.
 
 ![](https://raw.githubusercontent.com/syun77/HaxeFlixelTutorial/master/docs/001/001.png)
 
-We can load the image with using `AssetPaths`, you can replace the follow code if you use `AssetPaths`
+We can load the image with using `AssetPaths` class, you can replace the follow code if you use `AssetPaths`
 
 ```hx
-    // AssetPathsを使って画像を読み込み
+    // use AssetPaths class
     var tako = new FlxSprite(0, 0, AssetPaths.tako__png);
 ```
 
