@@ -280,3 +280,40 @@ It's to instantiate `Tako` object by intervals of a second.
 
 ![](https://raw.githubusercontent.com/syun77/HaxeFlixelTutorial/master/docs/001/002.png)
 
+## Click the Tako
+
+Next, we will kill the `Tako` when we click the one. Go to our `update()` function and add this section of code right after the instantiated `Tako`.
+
+```hx
+  override public function update(elapsed:Float):Void {
+    super.update(elapsed);
+
+    _totalElapsed += elapsed;
+    if(_totalElapsed > 1) {
+      _totalElapsed -= 1;
+      var tako = new Tako(FlxG.random.int(0, FlxG.width), FlxG.random.int(0, FlxG.height));
+      _takos.add(tako);
+    }
+
+    // add this section of code.
+    if(FlxG.mouse.justPressed) {
+      // just click.
+      var pt = FlxPoint.get(FlxG.mouse.x, FlxG.mouse.y);
+      _takos.forEachAlive(function(tako:Tako) {
+        if(tako.overlapsPoint(pt)) {
+          // under the mouse cursor.
+          tako.kill();
+        }
+      });
+      pt.put(); // recycling pool.
+    }
+
+    if(FlxG.keys.justPressed.ESCAPE) {
+      // ESCAPE key to exit the game.
+      System.exit(0);
+    }
+  }
+```
+
+`FlxGroup.forEachAlive()` applies a function all alive members. In this case, kill the `Tako` under the mouse cursor.
+
