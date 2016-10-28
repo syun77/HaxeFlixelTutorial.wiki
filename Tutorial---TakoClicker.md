@@ -153,12 +153,11 @@ class PlayState extends FlxState {
 Try and run the game, The Tako will be bounced back on the corner of screen area.
 
 
-## Takoクラスの作成
-### Tako.hxを作成
+## `Tako` class & extending FlxSprite
+Let's create new file called `Tako.hx` inside the `source` folder and put this code inside.
 
 ```hx
 package ;
-import flixel.util.FlxSpriteUtil;
 import flixel.FlxG;
 import flixel.math.FlxVelocity;
 import flixel.FlxSprite;
@@ -177,32 +176,107 @@ class Tako extends FlxSprite {
   override public function update(elapsed:Float):Void {
     super.update(elapsed);
 
-    FlxSpriteUtil.screenWrap(this);
+    if(x < 0) {
+      x = 0;
+      velocity.x *= -1;
+    }
+    if(x > FlxG.width - width) {
+      x = FlxG.width - width;
+      velocity.x *= -1;
+    }
+    if(y < 0) {
+      y = 0;
+      velocity.y *= -1;
+    }
+    if(y > FlxG.height - height) {
+      y = FlxG.height - height;
+      velocity.y *= -1;
+    }
   }
 }
 ```
 
-### PlayState.hxを修正
+As you can see, it's very similar to the code we have written in `PlayState.hx`.
+
+We wiil replace the Tako definition in `PlayState.hx`. Let's go to the `create()` function in `PlaySate.hx`
 
 ```hx
-class PlayState extends FlxState {
-
-  var _tako:FlxSprite;
-
   override public function create():Void {
     super.create();
 
     _tako = new Tako(0, 0);
     this.add(_tako);
   }
+```
 
+Remove the disused code in the `update()` function.
+
+```.hx
   override public function update(elapsed:Float):Void {
     super.update(elapsed);
 
     if(FlxG.keys.justPressed.ESCAPE) {
-      // ESCAPEキーで終了
+      // ESCAPE key to exit the game.
       System.exit(0);
     }
   }
-}
 ```
+
+Run the game, then it should work the same one early.
+
+## `FlxTypedGroup` (Object Group)
+`FlxTypedGroup` is a way of grouping FlxSprites togather and run common operations on all of them at the same time. In our case, we will make a group of `Tako` class.
+
+Now, let's create a `FlxGroup` in `PlayState.hx` to store all of out takos objects.
+
+import the helper class first;
+
+```hx
+import flixel.group.FlxGroup;
+```
+
+Then, right under the class definition where we defined the `_tako` variable, replace:
+
+```hx
+// var _tako:FlxSprite; // <- remove
+var _takos:FlxTypedGroup<Tako>;
+var _totalElapsed:Float = 0.0;
+```
+
+The variable called `_totalElapsed` is to instantiate `Tako` to repeat many times.
+
+In the `create()` function, instantiate the group:
+
+```hx
+  override public function create():Void {
+    super.create();
+
+    _takos = new FlxTypedGroup<Tako>();
+    this.add(_takos);
+  }
+```
+
+Now let's instantiate `Tako` in the `update()` function.
+
+```hx
+  override public function update(elapsed:Float):Void {
+    super.update(elapsed);
+
+    _totalElapsed += elapsed;
+    if(_totalElapsed > 1) {
+      _totalElapsed -= 1;
+      var tako = new Tako(FlxG.random.int(0, FlxG.width), FlxG.random.int(0, FlxG.height));
+      _takos.add(tako);
+    }
+
+    if(FlxG.keys.justPressed.ESCAPE) {
+      // ESCAPE key to exit the game.
+      System.exit(0);
+    }
+  }
+```
+
+It's to instantiate `Tako` object by intervals of a second.
+
+![](https://raw.githubusercontent.com/syun77/HaxeFlixelTutorial/master/docs/001/002.png)
+
