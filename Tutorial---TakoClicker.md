@@ -1,5 +1,7 @@
 # Part.1 - Tako Clicker
 
+[TakoClicker](https://raw.githubusercontent.com/syun77/HaxeFlixelTutorial/master/docs/001/TakoClicker.swf)
+
 ## Create a new project
 Open a command prompt / Terminal and run this command.
 
@@ -316,4 +318,3 @@ Next, we will kill the `Tako` when we click the one. Go to our `update()` functi
 ```
 
 `FlxGroup.forEachAlive()` applies a function all alive members. In this case, kill the `Tako` under the mouse cursor.
-
