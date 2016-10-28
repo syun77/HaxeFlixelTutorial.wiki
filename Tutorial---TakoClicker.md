@@ -1,7 +1,5 @@
 # Part.1 - Tako Clicker
 
-[TakoClicker](https://raw.githubusercontent.com/syun77/HaxeFlixelTutorial/master/docs/001/TakoClicker.swf)
-
 ## Create a new project
 Open a command prompt / Terminal and run this command.
 
